@@ -1,6 +1,6 @@
 app-id: com.viewizard.AstroMenace
 runtime: org.freedesktop.Platform
-runtime-version: '26.08'
+runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
 command: astromenace
 rename-desktop-file: astromenace.desktop
@@ -29,10 +29,10 @@ modules:
 
   - name: astromenace
     buildsystem: cmake-ninja
+    no-make-install: true
     config-opts:
       - -DCMAKE_BUILD_TYPE=RelWithDebInfo
       - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
-    no-make-install: true
     post-install:
       - install -Dm0644 gamedata.vfs -t /app/share/astromenace
       - install -Dm0755 astromenace -t /app/share/astromenace
