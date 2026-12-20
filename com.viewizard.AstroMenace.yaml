@@ -11,7 +11,9 @@ finish-args:
   - --share=ipc
   - --socket=wayland
   - --socket=pulseaudio
-  - --device=all # joystick support
+  - --device=dri
+  - --device=input
+  - --device-if=all:!has-input-device
 cleanup:
   - /include
   - /lib/pkgconfig
